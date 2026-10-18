@@ -1,0 +1,20 @@
+{
+    "id": "dankBandwhich",
+    "name": "Dank Bandwhich",
+    "description": "Desktop widget showing live per-app bandwidth and connections from bandwhich",
+    "version": "1.0.0",
+    "license": "MIT",
+    "author": "Karl Fischer",
+    "icon": "network_check",
+    "type": "desktop",
+    "capabilities": ["desktop-widget", "network", "monitoring"],
+    "component": "./DankBandwhich.qml",
+    "settings": "./DankBandwhichSettings.qml",
+    "requires_dms": ">=1.2.0",
+    "dependencies": ["bandwhich"],
+    "permissions": [
+        "settings_read",
+        "settings_write",
+        "process"
+    ]
+}
