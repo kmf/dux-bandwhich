@@ -1,25 +1,28 @@
-# Dank Bandwhich
+# Dux Bandwhich
 
-A [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) desktop widget that runs [bandwhich](https://github.com/imsnif/bandwhich) in raw mode (`bandwhich -r`) and shows live network usage in one view:
+A [Dux Shell](https://github.com/duxlabs-dev/dux-shell) desktop widget that runs [bandwhich](https://github.com/imsnif/bandwhich) in raw mode (`bandwhich -r`) and shows live network usage in one view:
 
 - Total upload/download across all apps
 - Apps sorted busiest first, each with its up/down rate and a bar
 - Under each app, its busiest connections: local port, protocol, remote address and up/down
 - Connections without a process are grouped under "other"
 
+
+> Migrating from the old `dankBandwhich` plugin: the plugin id is now `duxBandwhich`, so remove `~/.config/DankMaterialShell/plugins/dankBandwhich` (or `~/.config/dms/plugins/dankBandwhich`) and re-apply your settings.
+
 ## Requirements
 
-- DankMaterialShell >= 1.2.0
+- Dux Shell (DMS) >= 2.0.0
 - `bandwhich` (e.g. `brew install bandwhich`, or your distro package)
 
 ## Installation
 
 ### Via dms CLI / Settings UI
 
-Once listed in the [plugin registry](https://plugins.danklinux.com/):
+Once listed in the [plugin registry](https://plugins.duxlabs.dev/):
 
 ```sh
-dms plugins install dankBandwhich
+dms plugins install duxBandwhich
 ```
 
 Or open DMS Settings (<kbd>Mod</kbd> + <kbd>,</kbd>) → **Plugins** → **Browse**.
@@ -29,15 +32,15 @@ Or open DMS Settings (<kbd>Mod</kbd> + <kbd>,</kbd>) → **Plugins** → **Brows
 Copy the plugin into the DMS plugins folder:
 
 ```sh
-git clone https://github.com/kmf/dank-bandwhich.git
-mkdir -p ~/.config/DankMaterialShell/plugins/dankBandwhich
-cp dank-bandwhich/{plugin.json,DankBandwhich.qml,DankBandwhichSettings.qml} ~/.config/DankMaterialShell/plugins/dankBandwhich/
-dms ipc call plugins enable dankBandwhich
+git clone https://github.com/kmf/dux-bandwhich.git
+mkdir -p ~/.config/dms/plugins/duxBandwhich
+cp dux-bandwhich/{plugin.json,DuxBandwhich.qml,DuxBandwhichSettings.qml} ~/.config/dms/plugins/duxBandwhich/
+dms ipc call plugins enable duxBandwhich
 ```
 
-Then add **Dank Bandwhich** to your desktop from the DMS desktop widget settings.
+Then add **Dux Bandwhich** to your desktop from the DMS desktop widget settings.
 
-To update, pull the repo and copy the files again, then run `dms ipc call plugins reload dankBandwhich`.
+To update, pull the repo and copy the files again, then run `dms ipc call plugins reload duxBandwhich`.
 
 ## Permissions
 

@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 DesktopPluginComponent {
@@ -74,7 +74,7 @@ DesktopPluginComponent {
             pending[m[1]].push(e);
             return;
         }
-        if (line.startsWith("DANKBW_NOTFOUND")) {
+        if (line.startsWith("DUXBW_NOTFOUND")) {
             const b = line.substring(16);
             errorText = b ? "bandwhich binary not executable: " + b + "\nFix the 'binary' setting."
                           : "bandwhich not found (searched PATH, /home/linuxbrew/.linuxbrew/bin, ~/.linuxbrew/bin).\nInstall it (brew install bandwhich) or set the 'binary' setting.";
@@ -91,8 +91,8 @@ DesktopPluginComponent {
         // An explicit `binary` setting (other than "bandwhich") overrides resolution.
         command: ["sh", "-c",
             'PATH="$PATH:/home/linuxbrew/.linuxbrew/bin:$HOME/.linuxbrew/bin"; '
-            + 'b="$1"; if [ -z "$b" ] || [ "$b" = bandwhich ]; then b=$(command -v bandwhich) || { echo "DANKBW_NOTFOUND"; exit 127; }; fi; '
-            + '[ -x "$b" ] || { echo "DANKBW_NOTFOUND $b"; exit 127; }; exec "$b" -r 2>&1',
+            + 'b="$1"; if [ -z "$b" ] || [ "$b" = bandwhich ]; then b=$(command -v bandwhich) || { echo "DUXBW_NOTFOUND"; exit 127; }; fi; '
+            + '[ -x "$b" ] || { echo "DUXBW_NOTFOUND $b"; exit 127; }; exec "$b" -r 2>&1',
             "sh", root.binary]
         stdout: SplitParser { onRead: line => root.parseLine(line) }
         onExited: code => {
@@ -116,7 +116,7 @@ DesktopPluginComponent {
             Row {
                 width: parent.width
                 spacing: Theme.spacingS
-                DankIcon { name: "network_check"; size: Theme.iconSize; color: Theme.primary }
+                DIcon { name: "network_check"; size: Theme.iconSize; color: Theme.primary }
                 StyledText { text: "Bandwhich"; font.pixelSize: Theme.fontSizeMedium; font.weight: Font.Medium; color: Theme.surfaceText }
                 Item { width: 1; height: 1 }
                 StyledText { text: "↑ " + root.fmt(root.totalUp) + "   ↓ " + root.fmt(root.totalDown); font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter }

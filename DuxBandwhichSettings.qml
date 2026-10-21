@@ -4,7 +4,7 @@ import qs.Modules.Plugins
 
 PluginSettings {
     id: root
-    pluginId: "dankBandwhich"
+    pluginId: "duxBandwhich"
 
     StringSetting {
         settingKey: "binary"

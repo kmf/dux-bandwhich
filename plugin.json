@@ -1,6 +1,6 @@
 {
-    "id": "dankBandwhich",
-    "name": "Dank Bandwhich",
+    "id": "duxBandwhich",
+    "name": "Dux Bandwhich",
     "description": "Desktop widget showing live per-app bandwidth and connections from bandwhich",
     "version": "1.0.0",
     "license": "MIT",
@@ -8,9 +8,9 @@
     "icon": "network_check",
     "type": "desktop",
     "capabilities": ["desktop-widget", "network", "monitoring"],
-    "component": "./DankBandwhich.qml",
-    "settings": "./DankBandwhichSettings.qml",
-    "requires_dms": ">=1.2.0",
+    "component": "./DuxBandwhich.qml",
+    "settings": "./DuxBandwhichSettings.qml",
+    "requires_dms": ">=2.0.0",
     "dependencies": ["bandwhich"],
     "permissions": [
         "settings_read",
