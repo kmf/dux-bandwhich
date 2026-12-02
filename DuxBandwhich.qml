@@ -24,6 +24,14 @@ DesktopPluginComponent {
     property real totalUp: 0
     property real totalDown: 0
 
+    // name -> [pid, ...]; bandwhich's raw output has no PIDs, so they are looked up from `ps` (same comm names).
+    property var pidMap: ({})
+    function pidText(name) {
+        const p = pidMap[name];
+        if (!p || !p.length) return "";
+        return " - " + p.slice(0, 2).join(", ") + (p.length > 2 ? " +" + (p.length - 2) : "");
+    }
+
     function fmt(b) {
         const u = ["B", "K", "M", "G"]; let i = 0;
         while (b >= 1024 && i < 3) { b /= 1024; i++; }
@@ -75,7 +83,7 @@ DesktopPluginComponent {
             return;
         }
         if (line.startsWith("DUXBW_NOTFOUND")) {
-            const b = line.substring(16);
+            const b = line.substring(15);
             errorText = b ? "bandwhich binary not executable: " + b + "\nFix the 'binary' setting."
                           : "bandwhich not found (searched PATH, /home/linuxbrew/.linuxbrew/bin, ~/.linuxbrew/bin).\nInstall it (brew install bandwhich) or set the 'binary' setting.";
             return;
@@ -83,6 +91,22 @@ DesktopPluginComponent {
         if (/Insufficient permissions|Permission denied|Operation not permitted/i.test(line))
             errorText = "bandwhich lacks capture permissions.\nRun once:\nsudo setcap cap_sys_ptrace,cap_dac_read_search,cap_net_raw,cap_net_admin+ep $(readlink -f $(which bandwhich))";
     }
+
+    Process {
+        id: psProc
+        command: ["ps", "-eo", "pid=,comm="]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const m = {};
+                for (const l of text.split("\n")) {
+                    const x = l.match(/^\s*(\d+)\s+(.+?)\s*$/);
+                    if (x) (m[x[2]] = m[x[2]] || []).push(+x[1]);
+                }
+                root.pidMap = m;
+            }
+        }
+    }
+    Timer { interval: 5000; running: true; repeat: true; triggeredOnStart: true; onTriggered: if (!psProc.running) psProc.running = true }
 
     Process {
         id: proc
@@ -151,7 +175,12 @@ DesktopPluginComponent {
                             readonly property real peak: Math.max(1, root.apps.length ? root.apps[0].up + root.apps[0].down : 1)
                             Item {
                                 width: parent.width
-                                height: Theme.fontSizeSmall * 2.4
+                                height: Theme.fontSizeMedium * 2.2
+                                Rectangle {
+                                    anchors.fill: parent
+                                    radius: Theme.cornerRadius / 2
+                                    color: Theme.withAlpha(Theme.primary, 0.12)
+                                }
                                 Rectangle {
                                     anchors.left: parent.left; anchors.bottom: parent.bottom
                                     height: 3; radius: 1.5
@@ -159,15 +188,15 @@ DesktopPluginComponent {
                                     color: Theme.withAlpha(Theme.primary, 0.6)
                                 }
                                 StyledText {
-                                    anchors.left: parent.left; anchors.top: parent.top
+                                    anchors.left: parent.left; anchors.leftMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter
                                     width: parent.width * 0.58; elide: Text.ElideRight
-                                    text: appItem.modelData.name + "  (" + appItem.modelData.conns.length + ")"
-                                    font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Medium; color: Theme.surfaceText
+                                    text: appItem.modelData.name + root.pidText(appItem.modelData.name) + "  (" + appItem.modelData.conns.length + ")"
+                                    font.pixelSize: Theme.fontSizeMedium; font.weight: Font.Bold; color: Theme.surfaceText
                                 }
                                 StyledText {
-                                    anchors.right: parent.right; anchors.top: parent.top
+                                    anchors.right: parent.right; anchors.rightMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter
                                     text: "↑" + root.fmt(appItem.modelData.up) + "  ↓" + root.fmt(appItem.modelData.down)
-                                    font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText
+                                    font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Medium; color: Theme.surfaceText
                                 }
                             }
                             Repeater {

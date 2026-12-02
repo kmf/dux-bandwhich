@@ -2,7 +2,7 @@
     "id": "duxBandwhich",
     "name": "Dux Bandwhich",
     "description": "Desktop widget showing live per-app bandwidth and connections from bandwhich",
-    "version": "1.0.0",
+    "version": "1.1.2",
     "license": "MIT",
     "author": "Karl Fischer",
     "icon": "network_check",
